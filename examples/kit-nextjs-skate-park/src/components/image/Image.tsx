@@ -96,3 +96,44 @@ export const Default: React.FC<ImageProps> = (props) => {
     </ImageWrapper>
   );
 };
+
+export const APIDefault: React.FC<ImageProps> = (props) => {
+  const { fields, params, page } = props;
+  const { styles, RenderingIdentifier: id } = params;
+  const imageField = getFieldValue(fields?.Image);
+  const imageCaptionField = getFieldValue(fields?.ImageCaption);
+  const targetUrlField = getFieldValue(fields?.TargetUrl);
+
+  if (!fields) {
+    return <ImageDefault {...props} />;
+  }
+
+  const Image = () => (
+    <ContentSdkImage
+      field={imageField}
+      sizes="(max-width: 640px) 100vw, (max-width: 768px) 100vw, (max-width: 1024px) 90vw, 1200px"
+      alt={
+        typeof imageField?.value?.alt === "string"
+          ? imageField.value.alt
+          : ""
+      }
+    />
+  );
+  const shouldWrapWithLink =
+    !page?.mode?.isEditing && targetUrlField?.value?.href;
+
+  return (
+    <ImageWrapper className={`component image ${styles}`} id={typeof id === "string" ? id : undefined}>
+      {shouldWrapWithLink ? (
+        <CompatibleLink field={targetUrlField}>
+          <Image />
+        </CompatibleLink>
+      ) : (
+        <Image />
+      )}
+      <figcaption className="image-caption field-imagecaption">
+        <Text tag="span" field={imageCaptionField} />
+      </figcaption>
+    </ImageWrapper>
+  );
+};
