@@ -1,6 +1,6 @@
 import '@testing-library/jest-dom';
 import { render, screen } from '@testing-library/react';
-import { Default as Container } from '../../../components/container/Container';
+import { Default as Container, FullWidth, TwoColumnGray } from '../../../components/container/Container';
 import {
   mockContainerPropsWithBackground,
   mockContainerPropsNoBackground,
@@ -75,6 +75,58 @@ describe('Container Component should', () => {
   it('handle multiple classes in styles parameter', () => {
     render(<Container {...mockContainerPropsWithWrapper} />);
     expect(getContainerDiv()).toHaveClass('component', 'container-default', 'container', 'other-class');
+  });
+});
+
+describe('Container FullWidth variant should', () => {
+  it('render the full-width class and skip the constrained wrapper', () => {
+    render(<FullWidth {...mockContainerPropsWithWrapper} />);
+
+    expect(getContainerDiv()).toHaveClass('container-fullwidth');
+    expect(document.querySelector('.container-wrapper')).toBeNull();
+  });
+
+  it('keep the placeholder and background image', () => {
+    render(<FullWidth {...mockContainerPropsWithBackground} />);
+
+    expect(screen.getByTestId('placeholder-container-1')).toBeInTheDocument();
+    expect(getContentDiv()).toHaveStyle({ backgroundImage: "url('/path/to/background.jpg')" });
+  });
+
+  it('not duplicate the full-width class when it is already present', () => {
+    render(
+      <FullWidth
+        {...mockContainerPropsNoBackground}
+        params={{ ...mockContainerPropsNoBackground.params, styles: 'no-bg-styles container-fullwidth' }}
+      />
+    );
+
+    const className = getContainerDiv()?.className ?? '';
+    expect(className.match(/container-fullwidth/g)).toHaveLength(1);
+  });
+});
+
+describe('Container TwoColumnGray variant should', () => {
+  it('render two equal columns on a gray background', () => {
+    render(<TwoColumnGray {...mockContainerPropsWithBackground} />);
+
+    expect(getContainerDiv()).toHaveClass('container-two-columns', 'container-gray-background');
+    expect(document.querySelectorAll('.container-two-columns-column')).toHaveLength(2);
+    expect(screen.getByTestId('placeholder-container-1-1')).toBeInTheDocument();
+    expect(screen.getByTestId('placeholder-container-1-2')).toBeInTheDocument();
+  });
+
+  it('use the dynamic placeholder id in both column placeholders', () => {
+    render(<TwoColumnGray {...mockContainerPropsDifferentPlaceholder} />);
+
+    expect(screen.getByTestId('placeholder-container-99-1')).toBeInTheDocument();
+    expect(screen.getByTestId('placeholder-container-99-2')).toBeInTheDocument();
+  });
+
+  it('keep a background image when one is configured', () => {
+    render(<TwoColumnGray {...mockContainerPropsWithBackground} />);
+
+    expect(getContentDiv()).toHaveStyle({ backgroundImage: "url('/path/to/background.jpg')" });
   });
 });
 

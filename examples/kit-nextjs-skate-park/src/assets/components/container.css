@@ -22,6 +22,22 @@
   }
 }
 
+.container-fullwidth {
+  @apply w-full max-w-none px-0;
+
+  > .component-content {
+    @apply w-full max-w-none bg-no-repeat bg-cover bg-center;
+  }
+}
+
+.container-two-columns {
+  @apply py-8;
+
+  > .component-content > .container-two-columns-row {
+    @apply grid grid-cols-1 gap-6 md:grid-cols-2;
+  }
+}
+
 /* bordered */
 .sxa-bordered {
   @apply box-border;
