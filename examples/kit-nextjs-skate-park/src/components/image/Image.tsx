@@ -1,6 +1,7 @@
 import {
   NextImage as ContentSdkImage,
   Text,
+  type ImageField,
 } from "@sitecore-content-sdk/nextjs";
 import React from "react";
 import { CompatibleLink } from "components/content-sdk/CompatibleLink";
@@ -93,6 +94,39 @@ export const Default: React.FC<ImageProps> = (props) => {
       <figcaption className="image-caption field-imagecaption">
         <Text tag="span" field={imageCaptionField} />
       </figcaption>
+    </ImageWrapper>
+  );
+};
+
+const SIDE_BY_SIDE_SIZES = "(max-width: 768px) 100vw, 50vw";
+
+const renderSideBySideImage = (imageField: ImageField | undefined, fallbackAlt: string) => {
+  if (!imageField?.value?.src) {
+    return <span className="is-empty-hint">Image</span>;
+  }
+
+  const altText =
+    typeof imageField.value.alt === "string" && imageField.value.alt
+      ? imageField.value.alt
+      : fallbackAlt;
+
+  return <ContentSdkImage field={imageField} sizes={SIDE_BY_SIDE_SIZES} alt={altText} />;
+};
+
+export const SideBySide: React.FC<ImageProps> = ({ params, fields }) => {
+  const { styles, RenderingIdentifier: id } = params;
+  const primaryImage = getFieldValue(fields?.Image);
+  const secondaryImage = getFieldValue(fields?.Image2);
+
+  return (
+    <ImageWrapper
+      className={`component image image-side-by-side ${styles ?? ""}`.trim()}
+      id={typeof id === "string" ? id : undefined}
+    >
+      <div className="image-side-by-side-row">
+        <div className="image-side-by-side-column">{renderSideBySideImage(primaryImage, "Image")}</div>
+        <div className="image-side-by-side-column">{renderSideBySideImage(secondaryImage, "Image")}</div>
+      </div>
     </ImageWrapper>
   );
 };

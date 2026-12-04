@@ -80,6 +80,38 @@ export const mockImagePropsNoFields = {
   page: mockPage,
 };
 
+// Mock props for the side-by-side variant
+export const mockSideBySideProps = {
+  rendering: {
+    componentName: 'Image',
+    dataSource: '',
+    uid: 'side-by-side-uid',
+  },
+  params: {
+    styles: 'side-by-side-styles',
+    RenderingIdentifier: 'side-by-side-id',
+  },
+  fields: {
+    Image: {
+      value: {
+        src: '/left-image.jpg',
+        alt: 'Left image',
+        width: 800,
+        height: 600,
+      },
+    },
+    Image2: {
+      value: {
+        src: '/right-image.jpg',
+        alt: 'Right image',
+        width: 800,
+        height: 600,
+      },
+    },
+  },
+  page: mockPage,
+};
+
 // Mock props for Banner variant
 export const mockBannerProps = {
   rendering: {

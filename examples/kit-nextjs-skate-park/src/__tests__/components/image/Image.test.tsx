@@ -1,11 +1,12 @@
 import '@testing-library/jest-dom';
 import { render, screen } from '@testing-library/react';
-import { Default as Image, Banner } from '../../../components/image/Image';
+import { Default as Image, Banner, SideBySide } from '../../../components/image/Image';
 import {
   mockImagePropsComplete,
   mockImagePropsNoLink,
   mockImagePropsNoFields,
   mockBannerProps,
+  mockSideBySideProps,
 } from './Image.mockProps';
 
 const getImageComponent = (altText: string) => screen.getByAltText(altText).closest('.component');
@@ -91,6 +92,31 @@ describe('Banner Component should', () => {
     const imageElement = screen.getByAltText('Banner Background');
     expect(imageElement).toBeInTheDocument();
     expect(imageElement).toHaveAttribute('src', '/banner-background.jpg');
+  });
+});
+
+describe('SideBySide variant should', () => {
+  it('render two images next to each other', () => {
+    render(<SideBySide {...mockSideBySideProps} />);
+
+    const component = document.querySelector('.image-side-by-side');
+    expect(component).toHaveClass('component', 'image', 'side-by-side-styles');
+    expect(component).toHaveAttribute('id', 'side-by-side-id');
+    expect(document.querySelectorAll('.image-side-by-side-column')).toHaveLength(2);
+    expect(screen.getByAltText('Left image')).toHaveAttribute('src', '/left-image.jpg');
+    expect(screen.getByAltText('Right image')).toHaveAttribute('src', '/right-image.jpg');
+  });
+
+  it('show an empty hint when the second image is missing', () => {
+    render(
+      <SideBySide
+        {...mockSideBySideProps}
+        fields={{ Image: mockSideBySideProps.fields.Image }}
+      />
+    );
+
+    expect(screen.getByAltText('Left image')).toBeInTheDocument();
+    expect(screen.getByText('Image')).toHaveClass('is-empty-hint');
   });
 });
 

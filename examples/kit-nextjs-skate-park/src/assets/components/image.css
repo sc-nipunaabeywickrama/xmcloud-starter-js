@@ -18,3 +18,13 @@
     @apply max-w-none w-auto!;
   }
 }
+
+.image-side-by-side {
+  .image-side-by-side-row {
+    @apply grid grid-cols-1 gap-4 md:grid-cols-2;
+  }
+
+  img {
+    @apply h-full object-cover;
+  }
+}

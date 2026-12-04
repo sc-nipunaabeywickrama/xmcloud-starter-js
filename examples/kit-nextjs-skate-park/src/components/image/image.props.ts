@@ -4,6 +4,7 @@ import type React from 'react';
 
 export interface ImageFields {
   Image?: CompatibleField<ImageField>;
+  Image2?: CompatibleField<ImageField>;
   ImageCaption?: CompatibleField<Field<string>>;
   TargetUrl?: CompatibleField<LinkField>;
 }
