@@ -1,6 +1,6 @@
 import '@testing-library/jest-dom';
 import { render, screen } from '@testing-library/react';
-import { Default as RichText } from '../../../components/rich-text/RichText';
+import { Default as RichText, redRichText } from '../../../components/rich-text/RichText';
 import {
   mockRichTextProps,
   mockRichTextPropsSimple,
@@ -64,6 +64,23 @@ describe('RichText Component should', () => {
   it('render component-content div', () => {
     render(<RichText {...mockRichTextProps} />);
     expect(document.querySelector('.component-content')).toBeInTheDocument();
+  });
+});
+
+describe('redRichText variant should', () => {
+  it('render the rich text content in the red variant', () => {
+    render(redRichText(mockRichTextProps));
+
+    expect(getRichTextComponent()).toHaveClass('component', 'rich-text', 'rich-text-red', 'richtext-styles');
+    expect(getRichTextComponent()).toHaveAttribute('id', 'richtext-test-id');
+    expect(screen.getByText('bold')).toBeInTheDocument();
+  });
+
+  it('show the empty hint when no fields are provided', () => {
+    render(redRichText(mockRichTextPropsNoFields));
+
+    expect(screen.getByText('Rich text')).toHaveClass('is-empty-hint');
+    expect(getRichTextComponent()).toHaveClass('rich-text-red');
   });
 });
 

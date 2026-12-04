@@ -17,3 +17,12 @@ export const Default = ({ params, fields }: RichTextProps): JSX.Element => {
     </div>
   );
 };
+
+export const redRichText = (props: RichTextProps): JSX.Element => {
+  const styleTokens = props.params?.styles?.split(' ').filter(Boolean) ?? [];
+  const styles = styleTokens.includes('rich-text-red')
+    ? styleTokens.join(' ')
+    : [...styleTokens, 'rich-text-red'].join(' ');
+
+  return <Default {...props} params={{ ...props.params, styles }} />;
+};
