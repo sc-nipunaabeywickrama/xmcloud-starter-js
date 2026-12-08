@@ -18,7 +18,6 @@ export default defineCliConfig({
           [ATOMS_CATALOG_METADATA_KEY]: catalog,
         },
       }),
-      generateMetadata(),
       generateSites(),
       extractFiles(),
       writeImportMap({
